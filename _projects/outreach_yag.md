@@ -1,10 +1,11 @@
 ---
 layout: page
-title: Youth advisory group
-description: 
+title: Youth advisory group for AI and data science research
+description: I facilitated a group of 15 teenagers who provided feedback on four University of Oxford research projects
 img: 
 importance: 4
 category: outreach
+engagement_group: engagement
 related_publications: false
 ---
 

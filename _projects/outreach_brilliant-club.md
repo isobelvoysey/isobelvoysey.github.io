@@ -1,10 +1,11 @@
 ---
 layout: page
 title: The Brilliant Club
-description: University-style tutorials on human-computer interaction
+description: I have taught human-computer interaction to more than 50 teenagers through university-style, small-group tutorials
 img: assets/img/tbc-logo.jpg
 importance: 1
 category: outreach
+engagement_group: outreach
 related_publications: false
 ---
 I have worked with [The Brilliant Club](https://thebrilliantclub.org/) for five years, mainly as a PhD tutor on [The Scholars Programme](https://thebrilliantclub.org/the-scholars-programme/). The Scholars Programme is an eight-week course of university-style teaching, designed and delivered by PhD tutors on topics linked to their research, with the aim to develop pupils’ knowledge, skills, and confidence needed to secure a place at a competitive university.

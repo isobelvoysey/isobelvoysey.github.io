@@ -1,0 +1,68 @@
+---
+---
+<article class="paper-card">
+  <div class="paper-card-meta">
+    <div class="paper-card-venue">
+      {% if entry.abbr %}
+        {{ entry.abbr }}
+      {% elsif entry.booktitle %}
+        {{ entry.booktitle }}
+      {% elsif entry.journal %}
+        {{ entry.journal }}
+      {% endif %}
+      {{ entry.year }}
+    </div>
+
+    {% if entry.preview %}
+      <div class="paper-card-image">
+        {% if entry.preview contains '://' %}
+          {% assign preview_path = entry.preview %}
+        {% else %}
+          {% assign preview_path = entry.preview
+            | prepend: '/assets/img/publication_preview/'
+            | relative_url %}
+        {% endif %}
+
+        <img
+          src="{{ preview_path }}"
+          alt=""
+          loading="lazy"
+        >
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="paper-card-content">
+    <h3 class="paper-card-title">
+      {% if entry.doi -%}
+        <a href="https://doi.org/{{ entry.doi | escape }}">{{ entry.title }}</a>
+      {%- elsif entry.url -%}
+        <a href="{{ entry.url | escape }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif %}
+    </h3>
+
+    <p class="paper-card-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign author_is_self = false -%}
+        {%- if site.scholar.last_name contains author.last -%}
+          {%- if site.scholar.first_name contains author.first -%}
+            {%- assign author_is_self = true -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if author_is_self -%}
+          <strong>{{ author.first }} {{ author.last }}</strong>
+        {%- else -%}
+          {{ author.first }} {{ author.last }}
+        {%- endif -%}{%- unless forloop.last -%}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+
+    {% if entry.summary %}
+      <p class="paper-card-summary">{{ entry.summary }}</p>
+    {% endif %}
+  </div>
+
+</article>
